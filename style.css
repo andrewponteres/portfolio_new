@@ -1,46 +1,152 @@
-:root { --bg:#5b2bd9; --ink:#14213d; --accent:#9ff3ff; --card:#fff; }
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:"Trebuchet MS",Verdana,sans-serif; background:linear-gradient(135deg,#5b2bd9 0%,#7a4dff 35%,#4aa8ff 70%,#ff8fe0 100%) fixed; color:#fff;
-       min-height:100vh; display:flex; flex-direction:column; padding:24px; }
-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
-.profile { display:flex; align-items:center; gap:16px; }
-.photo { width:84px; height:84px; border-radius:50%; border:3px solid var(--ink);
-         background:var(--card); display:grid; place-items:center; overflow:hidden; flex-shrink:0; }
-.photo img { width:100%; height:100%; object-fit:cover; }
-h1 { font-size:1.5rem; }
-summary { color:var(--ink); list-style:none; cursor:pointer; font-size:1.8rem; line-height:1; padding:8px 12px;
-          border:3px solid var(--ink); border-radius:8px; background:var(--card); }
-summary::-webkit-details-marker { display:none; }
-details { position:relative; }
-.menu { position:absolute; right:0; top:calc(100% + 8px); background:var(--card);
-        border:3px solid var(--ink); border-radius:8px; min-width:160px; }
-.menu a { display:block; padding:10px 16px; color:var(--ink); text-decoration:none; }
-.menu a:hover { background:var(--accent); }
-main { flex:1; min-height:240px; }
-nav.bottom { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
-nav.bottom a { flex:1; min-width:160px; max-width:260px; text-align:center; padding:16px;
-               border:3px solid var(--ink); border-radius:8px; background:var(--card);
-               color:var(--ink); font-weight:bold; text-decoration:none; }
-nav.bottom a:hover, nav.bottom a:focus-visible { background:var(--accent); }
+/* ========== Font (pixel style for name and headings) ========== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-main.content { width:100%; max-width:720px; margin:32px auto; line-height:1.6; }
-main.content h2 { margin-bottom:12px; }
-main.content section { color:var(--ink); background:var(--card); border:3px solid var(--ink); border-radius:8px; padding:16px; margin-top:16px; }
-main.content ul { padding-left:20px; }
-.photo { color:var(--ink); }
-main.content section a { color:#5b2bd9; font-weight:bold; word-break:break-word; }
+/* ========== Theme: change colors here ========== */
+:root {
+  --ink: #14213d;      /* dark text and borders */
+  --card: #ffffff;     /* card background */
+  --accent: #9ff3ff;   /* hover color */
+  --purple: #5b2bd9;   /* card headings and links */
+  --glow: #8ff6ff;     /* pixel text fill */
+  --pop: #ff4fd8;      /* pixel text shadow */
+  --pixel: "Press Start 2P", "Courier New", monospace;
+}
 
-nav.bottom { margin-top:24px; }
+/* ========== Base ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-@media (max-width:600px) {
-  body { padding:16px; }
-  .profile { gap:12px; }
-  .photo { width:64px; height:64px; }
-  h1 { font-size:1.1rem; }
-  header p { font-size:.9rem; }
-  summary { font-size:1.5rem; padding:6px 10px; }
-  main.content { margin:20px auto; }
-  main.content section { padding:12px; }
-  nav.bottom { gap:12px; }
-  nav.bottom a { flex-basis:100%; max-width:none; padding:14px; }
+body {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #5b2bd9 0%, #7a4dff 35%, #4aa8ff 70%, #c978f0 100%) fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  text-shadow: 0 1px 2px rgba(20, 33, 61, .45);
+}
+
+/* Keep header, content and footer the same width and centered */
+header, main, footer { width: 100%; max-width: 960px; margin-left: auto; margin-right: auto; }
+
+/* ========== Header ========== */
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.profile { display: flex; align-items: center; gap: 16px; }
+
+.photo {
+  width: 84px; height: 84px; flex-shrink: 0;
+  border: 3px solid var(--ink); border-radius: 50%;
+  background: var(--card); color: var(--ink);
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Name in pixel font */
+h1 {
+  font-family: var(--pixel);
+  font-size: clamp(.8rem, 2.4vw, 1.2rem);
+  line-height: 1.5;
+  color: var(--glow);
+  text-shadow: 3px 3px 0 var(--pop);
+  margin-bottom: 6px;
+}
+/* Job title as a game-style badge */
+header p {
+  display: inline-block;
+  font-style: italic; font-size: .95rem; letter-spacing: .5px;
+  color: var(--glow); background: var(--ink);
+  padding: 4px 12px;
+  border: 2px solid var(--glow); border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--pop);
+  text-shadow: none;
+}
+
+/* ========== Menu (three-line button) ========== */
+details { position: relative; }
+summary {
+  list-style: none; cursor: pointer;
+  font-size: 1.8rem; line-height: 1; padding: 8px 12px;
+  color: var(--ink); background: var(--card);
+  border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+  text-shadow: none;
+}
+summary::-webkit-details-marker { display: none; }
+
+.menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 10;
+  min-width: 170px; background: var(--card);
+  border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+}
+.menu a { display: block; padding: 10px 16px; color: var(--ink); text-decoration: none; text-shadow: none; }
+.menu a:hover { background: var(--accent); }
+
+/* ========== Home page ========== */
+main { flex: 1; min-height: 240px; }
+
+/* ========== Inner pages ========== */
+main.content { margin-top: 36px; margin-bottom: 24px; line-height: 1.6; }
+
+main.content h2 {
+  font-family: var(--pixel);
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: var(--glow);
+  text-shadow: 3px 3px 0 var(--pop);
+  margin-bottom: 20px;
+}
+
+/* Intro paragraph on a soft panel so it stands out */
+main.content > p {
+  background: rgba(20, 33, 61, .3);
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* White cards */
+main.content section {
+  color: var(--ink); text-shadow: none;
+  background: var(--card);
+  border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 18px; margin-top: 24px;
+}
+main.content section h3 { color: var(--ink); margin-bottom: 2px; }
+main.content section em { color: #555; }
+main.content section ul { padding-left: 20px; margin-top: 8px; }
+main.content section a { color: var(--purple); font-weight: bold; word-break: break-word; }
+
+/* Small tags (used on the Projects page) */
+ul.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding-left: 0 !important; margin-top: 12px; }
+ul.tags li {
+  font-size: .8rem; padding: 3px 10px;
+  background: #eef0ff; border: 2px solid var(--ink); border-radius: 999px;
+}
+
+/* ========== Bottom buttons (from footer.js) ========== */
+footer { margin-top: 24px; }
+nav.bottom { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+nav.bottom a {
+  flex: 1; min-width: 160px; max-width: 260px; padding: 16px; text-align: center;
+  color: var(--ink); font-weight: bold; text-decoration: none; text-shadow: none;
+  background: var(--card); border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+nav.bottom a:hover, nav.bottom a:focus-visible { background: var(--accent); }
+
+/* ========== Mobile ========== */
+@media (max-width: 600px) {
+  body { padding: 16px; }
+  .profile { gap: 12px; }
+  .photo { width: 64px; height: 64px; }
+  h1 { font-size: .7rem; }
+  header p { font-size: .8rem; padding: 3px 10px; }
+  summary { font-size: 1.5rem; padding: 6px 10px; }
+  main.content { margin-top: 24px; }
+  main.content section { padding: 14px; }
+  nav.bottom { gap: 12px; }
+  nav.bottom a { flex-basis: 100%; max-width: none; padding: 14px; }
 }
